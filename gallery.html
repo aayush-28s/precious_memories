@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>PixelPortaits | Gallery</title>
+    <link rel="stylesheet" href="./styles/globals.css" />
+    <script>
+      // Filtering logic remains the same
+      function filterGallery(category) {
+        const allItems = document.querySelectorAll(".gallery-item");
+        allItems.forEach((item) => {
+          if (category === "all" || item.dataset.category === category) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+
+      // Sorting logic, including sorting by image size
+      function sortGallery(sortBy) {
+        const gallery = document.querySelector(".gallery-grid");
+        const items = Array.from(gallery.children);
+
+        items.sort((a, b) => {
+          if (sortBy === "size") {
+            const sizeA = a.dataset.width * a.dataset.height;
+            const sizeB = b.dataset.width * b.dataset.height;
+            return sizeB - sizeA; // Sort by descending size
+          } else if (sortBy === "date") {
+            return new Date(b.dataset.date) - new Date(a.dataset.date);
+          }
+          return 0;
+        });
+
+        gallery.innerHTML = "";
+        items.forEach((item) => gallery.appendChild(item));
+      }
+    </script>
+  </head>
+  <body>
+    <!-- navbar -->
+    <div
+      class="p-5 border flex flex-col gap-y-3 md:flex-row md:gap-y-0 items-center justify-between"
+    >
+      <h1 class="text-2xl font-bold">
+        Precious<span class="text-red-500">Memories</span>
+      </h1>
+      <ul class="flex gap-2 items-center">
+        <li>
+          <a href="index.html" class="p-2 hover:text-red-500 transition-colors"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="experience.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Experience</a
+          >
+        </li>
+        <li>
+          <a
+            href="gallery.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Gallery</a
+          >
+        </li>
+        <li>
+          <a
+            href="contact.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Contact</a
+          >
+        </li>
+        <li>
+          <a
+            href="adminlogin.php"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Admin Panel</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- gallery filters and sorting -->
+    <div class="p-5">
+      <div class="flex justify-between items-center mb-5">
+        <!-- Filter by Category -->
+        <div>
+          <button
+            onclick="filterGallery('all')"
+            class="p-2 hover:text-red-500 rounded-lg"
+          >
+            All
+          </button>
+          <button
+            onclick="filterGallery('landscape')"
+            class="p-2 hover:text-red-500 rounded-lg"
+          >
+            Landscape
+          </button>
+          <button
+            onclick="filterGallery('portrait')"
+            class="p-2 hover:text-red-500 rounded-lg"
+          >
+            Portrait
+          </button>
+        </div>
+        <!-- Sort by options -->
+        <div>
+          <select onchange="sortGallery(this.value)" class="p-2 border">
+            <option value="date">Sort by Date</option>
+            <option value="size">Sort by Size</option>
+            <option value="rating">Sort by Rating</option>
+            <option value="popularity">Sort by Popularity</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- gallery section -->
+      <div
+        class="gallery-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+      >
+        <!-- Gallery items with size data -->
+        <div
+          class="gallery-item p-5"
+          data-category="landscape"
+          data-date="2024-10-01"
+          data-width="1920"
+          data-height="1080"
+        >
+          <img
+            src="https://images.pexels.com/photos/158063/bellingrath-gardens-alabama-landscape-scenic-158063.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080"
+            alt="gallery"
+            class="w-full h-full object-cover hover:scale-105 transition-transform"
+          />
+          <p class="text-center mt-2">Date: 2024-10-01, Size: 1920x1080</p>
+        </div>
+        <div
+          class="gallery-item p-5"
+          data-category="landscape"
+          data-date="2024-10-01"
+          data-width="1920"
+          data-height="1080"
+        >
+          <img
+            src="https://imgs.search.brave.com/sK0v9uaSfWCFQXk32tA4GfLJv85SbKCVHwW_JUcpWP8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMjAy/NDUzMzgyOC9waG90/by9hYnN0cmFjdC1s/YW5kc2NhcGUuanBn/P2I9MSZzPTYxMng2/MTImdz0wJms9MjAm/Yz1KZjhKeVlWNUpT/MDBQQXhLN2M3Tnk3/d2gxNElvR0lrem1x/dUducVNfSkR3PQ"
+            alt="gallery"
+            class="w-full h-full object-cover hover:scale-105 transition-transform"
+          />
+          <p class="text-center mt-2">Date: 2024-10-01, Size: 1260x1080</p>
+        </div>
+        <div
+        class="gallery-item p-5"
+        data-category="landscape"
+        data-date="2024-09-20"
+        data-width="1260"
+        data-height="750"
+      >
+        <img
+          src="https://imgs.search.brave.com/m5jXGJ9IzSUCl_MvwS9LFEzuOU5ZGcAnAtUQdQP51x4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9idXJz/dC5zaG9waWZ5Y2Ru/LmNvbS9waG90b3Mv/Z2xhY2llci1hbmQt/bW91bnRhaW4tY29s/ZC1sYW5kc2NhcGUu/anBnP3dpZHRoPTEw/MDAmZm9ybWF0PXBq/cGcmZXhpZj0wJmlw/dGM9MA"
+          alt="gallery"
+          class="w-full h-full object-cover hover:scale-105 transition-transform"
+        />
+        <p class="text-center mt-2">Date: 2024-07-25, Size: 1260x750</p>
+      </div>
+        <div
+          class="gallery-item p-5"
+          data-category="portrait"
+          data-date="2024-09-20"
+          data-width="1260"
+          data-height="750"
+        >
+          <img
+            src="https://imgs.search.brave.com/up8itN4iV9qVGj0002Oi5zcnTcNz-anXrSb0pJoJBxE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtcHJvZC5kYXpl/ZGRpZ2l0YWwuY29t/LzMyMC8wLTI1Mi0y/MDAxLTEzMzQvYXp1/cmUvZGF6ZWQtcHJv/ZC8xMzEwLzEvMTMx/MTY1Ni5qcGc"
+            alt="gallery"
+            class="w-full h-full object-cover hover:scale-105 transition-transform"
+          />
+          <p class="text-center mt-2">Date: 2024-09-20, Size: 1460x750</p>
+        </div>
+
+        <div
+        class="gallery-item p-5"
+        data-category="portrait"
+        data-date="2024-09-20"
+        data-width="1260"
+        data-height="750"
+      >
+        <img
+          src="https://imgs.search.brave.com/pp1O_DoSglmVKsjXNqz73XwXnmCbO4nQXLwbt8JiU9A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9yZW5k/ZXIuZmluZWFydGFt/ZXJpY2EuY29tL2lt/YWdlcy9pbWFnZXMt/cHJvZmlsZS1mbG93/LzQwMC9pbWFnZXMv/YXJ0d29ya2ltYWdl/cy9tZWRpdW1sYXJn/ZS8zLzQwLXN0dW5u/aW5nLXBzeWNoZWRl/bGljLWRjLWpva2Vy/LWNyZWF0aXZlLWNv/bmNlcHQtYXJ0LW1h/dHRoZXctZ2lic29u/LmpwZw"
+          alt="gallery"
+          class="w-full h-full object-cover hover:scale-105 transition-transform"
+        />
+        <p class="text-center mt-2">Date: 2024-11-20, Size: 1260x850</p>
+      </div>
+
+        <div
+          class="gallery-item p-5"
+          data-category="portrait"
+          data-date="2024-08-15"
+          data-width="1600"
+          data-height="900"
+        >
+          <img
+          src="https://imgs.search.brave.com/3OJxFOpTAjfAbGxsoinNinUdKHaqlKRPaApOOYeGCFA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pMC53/cC5jb20vZGlnaXRh/bC1waG90b2dyYXBo/eS1zY2hvb2wuY29t/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDE4/LzAyL2Rwcy13ZWRk/aW5nLXBvcnRyYWl0/cy1pbi0yMC1taW51/dGVzXzAwMDAuanBn/P3Jlc2l6ZT03NTAs/NTAxJnNzbD0x"
+          alt="gallery"
+          class="w-full h-full object-cover hover:scale-105 transition-transform"
+        />
+        <p class="text-center mt-2">Date: 2024-08-15, Size: 1600x900</p>
+        </div>
+
+      </div>
+    </div>
+    <div class="flex flex-col text-center w-full mb-12">
+      <footer>
+        <p class="lg:w-2/3 mx-auto leading-relaxed text-base"> &copy; 2024 Precious Memories Photography. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>PreciousMemories | Gallery</title>
+    <link rel="stylesheet" href="./styles/globals.css" />
+  </head>
+  <body>
+    <!-- navbar  -->
+    <div 
+      class="p-5 border flex flex-col gap-y-3 md:flex-row md:gap-y-0 items-center justify-between"
+    >
+      <h1 class="text-2xl font-bold">
+        Precious<span class="text-red-500">Memories</span>
+      </h1>
+      <ul class="flex gap-2 items-center">
+        <li>
+          <a href="index.html" class="p-2 hover:text-red-500 transition-colors"
+            >Home</a
+          >
+        </li>
+        <li>
+          <a
+            href="experience.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Experience</a
+          >
+        </li>
+        <li>
+          <a
+            href="gallery.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Gallery</a
+          >
+        </li>
+        <li>
+          <a
+            href="contact.html"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Contact</a
+          >
+        </li>
+        <li>
+          <a
+            href="adminlogin.php"
+            class="p-2 hover:text-red-500 transition-colors"
+            >Admin Panel</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <!-- Portfolio / Gallery Section -->
+    <section class="text-gray-600 body-font">
+      <div class="container px-5 py-24 mx-auto">
+        <!-- Page title -->
+        <div class="flex flex-col text-center w-full mb-12">
+          <h1 class="text-2xl text-black">
+            Hi I'm <span class="underline text-red-500">John Abraham</span>
+          </h1>
+          <h1
+            class="sm:text-3xl text-2xl font-medium title-font mb-4 text-gray-900"
+          >
+            Welcome to my Pixel Memories Photography Portfolio <br>
+            Capturing your precious moments with passion and creativity
+          </h1>
+          <p class="lg:w-2/3 mx-auto leading-relaxed text-base">
+            A curated selection of my past and current photography projects.
+            Explore the collection of my portrait, landscape, and event work.
+          </p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="flex flex-wrap -m-4">
+          <!-- Individual Image -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://images.pexels.com/photos/210006/pexels-photo-210006.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Portrait
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  Graceful Moment
+                </h1>
+                <p class="leading-relaxed">
+                  Capturing the grace and beauty of a moment frozen in time.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Image -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://images.pexels.com/photos/1035683/pexels-photo-1035683.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Landscape
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  Serene Waters
+                </h1>
+                <p class="leading-relaxed">
+                  A tranquil reflection of nature's beauty captured at sunset.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Image -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://images.pexels.com/photos/140134/pexels-photo-140134.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Event
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  Capturing Life
+                </h1>
+                <p class="leading-relaxed">
+                  Moments of joy and celebration, immortalized through my lens.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add more images as needed -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://imgs.search.brave.com/i8V1TqERrH1HFg-HkNtrNUrtwwFptlr2gy32TnFCUec/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvNTA2/NDcyMzExL3Bob3Rv/L3N1bnJpc2UuanBn/P3M9NjEyeDYxMiZ3/PTAmaz0yMCZjPVN1/RGVkVTBLT0VlMTlo/ay16RkFWN0N1VW1P/THJ1ZHhxandqTHR6/WTUzRWM9"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Nature
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  Capturing Natural beauty
+                </h1>
+                <p class="leading-relaxed">
+                  Captureing the natural beauty of hills with a beautifull sunset.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Individual Image -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://images.pexels.com/photos/432887/pexels-photo-432887.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Travel
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  The Journey
+                </h1>
+                <p class="leading-relaxed">
+                  Documenting the adventure, the roads less traveled, and the
+                  beauty of exploration.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Image -->
+          <div class="lg:w-1/3 sm:w-1/2 p-4">
+            <div class="flex relative">
+              <img
+                alt="gallery"
+                class="absolute inset-0 w-full h-full object-cover object-center rounded-lg"
+                src="https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260"
+              />
+              <div
+                class="px-8 py-10 relative z-10 w-full border-4 border-gray-200 bg-white opacity-0 hover:opacity-100 rounded-lg"
+              >
+                <h2
+                  class="tracking-widest text-sm title-font font-medium text-red-500 mb-1"
+                >
+                  Wildlife
+                </h2>
+                <h1 class="title-font text-lg font-medium text-gray-900 mb-3">
+                  Untamed Beauty
+                </h1>
+                <p class="leading-relaxed">
+                  A glimpse into the wild, capturing the raw beauty of nature.9
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col text-center w-full mb-12">
+        <footer>
+          <p class="lg:w-2/3 mx-auto leading-relaxed text-base"> &copy; 2024 Precious Memories Photography. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+  </body>
+</html>
